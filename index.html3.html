@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arunkumar — Digital Marketer</title>
+<meta name="description" content="Arunkumar, digital marketer. SEO, Meta Ads, Google Ads, website development and social media planning for growing businesses.">
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --ink:#120E1B;
+    --surface:#1C1628;
+    --surface-2:#251D34;
+    --line: rgba(245,241,250,0.10);
+    --paper:#F5F1FA;
+    --paper-dim:#B6A9D1;
+    --orange:#E8672B;
+    --orange-light:#F5934E;
+    --purple:#8C6FE0;
+    --purple-deep:#5A3FA0;
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --radius-sm: 10px;
+    --maxw: 1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    margin:0;
+    line-height:1.12;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{color:inherit; text-decoration:none;}
+  ul{margin:0; padding:0; list-style:none;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer;}
+
+  ::selection{ background:var(--orange); color:#1a1220; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--orange-light);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+  }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  section{
+    padding:120px 0;
+    position:relative;
+  }
+  @media (max-width:900px){ section{ padding:88px 0; } }
+
+  .kicker{
+    font-size:0.86rem;
+    color:var(--orange-light);
+    font-weight:600;
+    margin-bottom:14px;
+    display:inline-block;
+  }
+
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(1.8rem, 3.4vw, 2.6rem);
+    margin-bottom:16px;
+  }
+  .section-head p{
+    color:var(--paper-dim);
+    font-size:1.05rem;
+    max-width:56ch;
+  }
+
+  /* reveal on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(18,14,27,0.72);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color 0.3s ease, background 0.3s ease;
+  }
+  header.scrolled{
+    border-bottom-color:var(--line);
+    background:rgba(18,14,27,0.92);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:76px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:1.08rem;
+  }
+  .brand-mark{
+    width:34px; height:34px;
+    border-radius:50%;
+    background:conic-gradient(from 200deg, var(--orange), var(--purple), var(--orange));
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.82rem;
+    color:#1a1220;
+    font-weight:700;
+  }
+  .brand-mark span{ color:var(--ink); }
+
+  .nav-links{
+    display:flex;
+    gap:36px;
+    align-items:center;
+  }
+  .nav-links a{
+    font-size:0.94rem;
+    color:var(--paper-dim);
+    position:relative;
+    padding:4px 0;
+    transition:color 0.2s ease;
+  }
+  .nav-links a:hover{ color:var(--paper); }
+  .nav-links a::after{
+    content:'';
+    position:absolute; left:0; right:100%; bottom:0;
+    height:2px;
+    background:var(--orange);
+    transition:right 0.25s ease;
+  }
+  .nav-links a:hover::after{ right:0; }
+
+  .nav-cta{
+    background:var(--orange);
+    color:#1a1220;
+    font-weight:600;
+    font-size:0.92rem;
+    padding:11px 22px;
+    border-radius:999px;
+    border:none;
+    transition:transform 0.2s ease, background 0.2s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{ background:var(--orange-light); transform:translateY(-2px); }
+
+  .nav-toggle{
+    display:none;
+    width:38px; height:38px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:transparent;
+    color:var(--paper);
+    align-items:center;
+    justify-content:center;
+    font-size:1.2rem;
+  }
+
+  @media (max-width:900px){
+    .nav-links{
+      position:fixed;
+      top:76px; left:0; right:0;
+      background:var(--surface);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:28px 24px 32px;
+      gap:22px;
+      border-bottom:1px solid var(--line);
+      transform:translateY(-130%);
+      transition:transform 0.35s ease;
+    }
+    .nav-links.open{ transform:translateY(0); }
+    .nav-cta{ display:none; }
+    .nav-links .nav-cta-mobile{
+      display:inline-block;
+      background:var(--orange);
+      color:#1a1220;
+      padding:11px 22px;
+      border-radius:999px;
+      font-weight:600;
+    }
+    .nav-toggle{ display:flex; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:168px 0 120px;
+    position:relative;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;
+    top:-120px; right:-160px;
+    width:560px; height:560px;
+    background:radial-gradient(circle, rgba(140,111,224,0.30), transparent 68%);
+    filter:blur(10px);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.85fr;
+    gap:64px;
+    align-items:center;
+  }
+  @media (max-width:960px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-visual{ order:-1; margin:0 auto 12px; }
+  }
+
+  .hero-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:8px 16px 8px 10px;
+    border-radius:999px;
+    font-size:0.86rem;
+    color:var(--paper-dim);
+    margin-bottom:28px;
+  }
+  .hero-eyebrow .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--orange);
+    box-shadow:0 0 0 4px rgba(232,103,43,0.18);
+  }
+
+  .hero h1{
+    font-size:clamp(2.4rem, 5.4vw, 4.1rem);
+    max-width:15ch;
+  }
+  .hero h1 .accent{ color:var(--orange); }
+
+  .hero-sub{
+    margin-top:24px;
+    font-size:1.14rem;
+    color:var(--paper-dim);
+    max-width:46ch;
+  }
+
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-top:38px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 28px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:0.98rem;
+    transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--orange);
+    color:#1a1220;
+  }
+  .btn-primary:hover{
+    background:var(--orange-light);
+    box-shadow:0 12px 26px -10px rgba(232,103,43,0.55);
+    transform:translateY(-2px);
+  }
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--line);
+    color:var(--paper);
+  }
+  .btn-ghost:hover{
+    border-color:var(--purple);
+    background:rgba(140,111,224,0.10);
+  }
+
+  .hero-strip{
+    margin-top:56px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    color:var(--paper-dim);
+    font-size:0.86rem;
+  }
+  .hero-strip span{
+    padding:7px 14px;
+    border:1px solid var(--line);
+    border-radius:999px;
+  }
+
+  .hero-visual{
+    position:relative;
+    width:min(400px, 90vw);
+    aspect-ratio:1/1;
+    margin-left:auto;
+  }
+  .hero-ring{
+    position:absolute; inset:0;
+    border-radius:50%;
+    background:conic-gradient(from 120deg, var(--purple-deep), var(--purple), var(--orange), var(--purple-deep));
+    padding:10px;
+    animation:spin 26s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .hero-ring-inner{
+    width:100%; height:100%;
+    border-radius:50%;
+    background:var(--ink);
+    padding:6px;
+  }
+  .hero-photo{
+    width:100%; height:100%;
+    border-radius:50%;
+    overflow:hidden;
+    background:linear-gradient(160deg,#cbb8ef,#a98ee0);
+    border:3px solid var(--ink);
+  }
+  .hero-photo img{
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:center 18%;
+  }
+
+  .orbit-badge{
+    position:absolute;
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:9px 14px;
+    border-radius:999px;
+    font-size:0.82rem;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    box-shadow:0 14px 30px -14px rgba(0,0,0,0.6);
+    animation:float 5s ease-in-out infinite;
+  }
+  .orbit-badge i{
+    width:7px; height:7px; border-radius:50%;
+  }
+  .badge-1{ top:2%; left:-8%; animation-delay:0s; }
+  .badge-1 i{ background:var(--orange); }
+  .badge-2{ bottom:10%; left:-14%; animation-delay:1.2s; }
+  .badge-2 i{ background:var(--purple); }
+  .badge-3{ bottom:-4%; right:2%; animation-delay:0.6s; }
+  .badge-3 i{ background:var(--orange-light); }
+  @keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+  }
+  @media (max-width:520px){
+    .orbit-badge{ font-size:0.72rem; padding:7px 11px; }
+    .badge-1{ left:-4%; }
+    .badge-2{ left:-8%; }
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:64px;
+    align-items:center;
+  }
+  @media (max-width:900px){ .about-grid{ grid-template-columns:1fr; gap:40px; } }
+
+  .about-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:40px;
+  }
+  .about-card blockquote{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.5rem;
+    line-height:1.4;
+    color:var(--paper);
+  }
+  .about-card blockquote::before{ content:'“'; color:var(--orange); }
+  .about-card blockquote::after{ content:'”'; color:var(--orange); }
+
+  .about-copy p{
+    color:var(--paper-dim);
+    font-size:1.08rem;
+    margin-bottom:26px;
+  }
+  .about-points{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  @media (max-width:480px){ .about-points{ grid-template-columns:1fr; } }
+  .about-point{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    font-size:0.95rem;
+    color:var(--paper);
+  }
+  .about-point i{
+    flex-shrink:0;
+    width:26px; height:26px;
+    border-radius:8px;
+    background:rgba(232,103,43,0.16);
+    color:var(--orange-light);
+    display:flex; align-items:center; justify-content:center;
+    font-style:normal;
+    font-weight:700;
+    font-size:0.8rem;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:22px;
+  }
+  .service-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    padding:32px 28px;
+    transition:border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .service-card:hover{
+    border-color:rgba(232,103,43,0.5);
+    transform:translateY(-6px);
+    background:var(--surface-2);
+  }
+  .service-num{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:0.82rem;
+    color:var(--paper-dim);
+    letter-spacing:0.04em;
+  }
+  .service-card h3{
+    font-size:1.24rem;
+    margin:18px 0 12px;
+  }
+  .service-card p{
+    color:var(--paper-dim);
+    font-size:0.96rem;
+  }
+  .service-card .glow{
+    position:absolute;
+    width:140px; height:140px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(140,111,224,0.28), transparent 70%);
+    top:-60px; right:-60px;
+    pointer-events:none;
+  }
+
+  /* ---------- SKILLS / TOOLS ---------- */
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .chip{
+    padding:11px 20px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    font-size:0.92rem;
+    color:var(--paper);
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .chip:hover{
+    border-color:var(--orange);
+    color:var(--orange-light);
+  }
+
+  .tools-marquee{
+    margin-top:56px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:28px 0;
+    overflow:hidden;
+    position:relative;
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee-track{
+    display:flex;
+    gap:52px;
+    width:max-content;
+    animation:marquee 26s linear infinite;
+  }
+  .tools-marquee:hover .marquee-track{ animation-play-state:paused; }
+  @keyframes marquee{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+  .marquee-track span{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.15rem;
+    color:var(--paper-dim);
+    white-space:nowrap;
+    display:flex; align-items:center; gap:10px;
+  }
+  .marquee-track span i{
+    width:5px; height:5px; border-radius:50%;
+    background:var(--orange);
+    display:inline-block;
+  }
+
+  /* ---------- WORK / CASE STUDIES ---------- */
+  .tab-toggle{
+    display:inline-flex;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:5px;
+    margin-bottom:40px;
+  }
+  .tab-toggle button{
+    border:none;
+    background:transparent;
+    color:var(--paper-dim);
+    padding:10px 22px;
+    border-radius:999px;
+    font-size:0.92rem;
+    font-weight:600;
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .tab-toggle button.active{
+    background:var(--orange);
+    color:#1a1220;
+  }
+  .tab-panel{ display:none; }
+  .tab-panel.active{ display:grid; }
+  .work-grid{
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:22px;
+  }
+  .work-card{
+    border:1px dashed var(--line);
+    border-radius:var(--radius-md);
+    padding:34px 28px;
+    background:linear-gradient(160deg, var(--surface), var(--surface-2));
+    min-height:190px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .work-card h3{
+    font-size:1.1rem;
+    color:var(--paper);
+  }
+  .work-card p{
+    color:var(--paper-dim);
+    font-size:0.92rem;
+    margin-top:14px;
+  }
+  .work-tag{
+    align-self:flex-start;
+    font-size:0.76rem;
+    color:var(--orange-light);
+    background:rgba(232,103,43,0.12);
+    padding:5px 12px;
+    border-radius:999px;
+    margin-bottom:16px;
+  }
+
+  /* ---------- WHY WORK WITH ME ---------- */
+  .why-wrap{
+    background:linear-gradient(135deg, var(--purple-deep), #3a2a72 60%, var(--ink));
+    border-radius:var(--radius-lg);
+    padding:64px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .why-wrap::after{
+    content:'';
+    position:absolute;
+    width:320px; height:320px;
+    background:radial-gradient(circle, rgba(232,103,43,0.35), transparent 70%);
+    bottom:-140px; right:-80px;
+  }
+  @media (max-width:860px){
+    .why-wrap{ grid-template-columns:1fr; padding:40px 26px; }
+  }
+  .why-quote{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.6rem;
+    line-height:1.42;
+    position:relative;
+    z-index:1;
+  }
+  .why-copy p{
+    color:rgba(245,241,250,0.82);
+    font-size:1.02rem;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:22px;
+  }
+  .testi-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    padding:30px 26px;
+  }
+  .testi-stars{
+    color:var(--orange-light);
+    font-size:0.9rem;
+    margin-bottom:16px;
+    letter-spacing:2px;
+  }
+  .testi-card p.msg{
+    color:var(--paper-dim);
+    font-size:0.96rem;
+    font-style:italic;
+    margin-bottom:22px;
+  }
+  .testi-person{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .testi-avatar{
+    width:38px; height:38px;
+    border-radius:50%;
+    background:linear-gradient(160deg, var(--purple), var(--orange));
+  }
+  .testi-person strong{ font-size:0.92rem; }
+  .testi-person span{ display:block; font-size:0.8rem; color:var(--paper-dim); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap{
+    display:grid;
+    grid-template-columns:0.95fr 1.05fr;
+    gap:56px;
+  }
+  @media (max-width:900px){ .contact-wrap{ grid-template-columns:1fr; } }
+
+  .contact-list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-top:32px;
+  }
+  .contact-item{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:18px 20px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    transition:border-color 0.2s ease, transform 0.2s ease;
+  }
+  .contact-item:hover{
+    border-color:var(--orange);
+    transform:translateX(4px);
+  }
+  .contact-icon{
+    width:42px; height:42px;
+    border-radius:12px;
+    background:rgba(232,103,43,0.14);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    font-size:1.05rem;
+  }
+  .contact-item strong{ display:block; font-size:0.95rem; }
+  .contact-item span{ display:block; font-size:0.84rem; color:var(--paper-dim); }
+
+  .form-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:38px;
+  }
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  @media (max-width:520px){ .form-row{ grid-template-columns:1fr; } }
+  .field{
+    margin-bottom:18px;
+  }
+  .field label{
+    display:block;
+    font-size:0.84rem;
+    color:var(--paper-dim);
+    margin-bottom:8px;
+  }
+  .field input, .field textarea, .field select{
+    width:100%;
+    background:var(--ink);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:13px 15px;
+    color:var(--paper);
+    font-family:inherit;
+    font-size:0.95rem;
+    transition:border-color 0.2s ease;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus{
+    border-color:var(--orange);
+    outline:none;
+  }
+  .field textarea{ resize:vertical; min-height:110px; }
+  .form-note{
+    font-size:0.8rem;
+    color:var(--paper-dim);
+    margin-top:14px;
+  }
+  .form-submit{
+    width:100%;
+    justify-content:center;
+    margin-top:6px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:56px 0 30px;
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:32px;
+    padding-bottom:36px;
+  }
+  .footer-brand p{
+    color:var(--paper-dim);
+    max-width:32ch;
+    margin-top:12px;
+    font-size:0.92rem;
+  }
+  .footer-cols{
+    display:flex;
+    gap:64px;
+    flex-wrap:wrap;
+  }
+  .footer-col h4{
+    font-size:0.85rem;
+    color:var(--paper-dim);
+    margin-bottom:16px;
+    font-weight:600;
+  }
+  .footer-col ul li{ margin-bottom:10px; }
+  .footer-col a{
+    font-size:0.92rem;
+    color:var(--paper);
+    transition:color 0.2s ease;
+  }
+  .footer-col a:hover{ color:var(--orange-light); }
+  .footer-bottom{
+    border-top:1px solid var(--line);
+    padding-top:24px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    font-size:0.82rem;
+    color:var(--paper-dim);
+  }
+
+  /* back to top */
+  .to-top{
+    position:fixed;
+    right:24px; bottom:24px;
+    width:46px; height:46px;
+    border-radius:50%;
+    background:var(--orange);
+    color:#1a1220;
+    display:flex; align-items:center; justify-content:center;
+    border:none;
+    font-size:1.1rem;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(10px);
+    transition:opacity 0.3s ease, transform 0.3s ease;
+    z-index:90;
+    box-shadow:0 12px 26px -10px rgba(0,0,0,0.6);
+  }
+  .to-top.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="wrap nav">
+    <a href="#home" class="brand">
+      <span class="brand-mark">AK</span>
+      Arunkumar
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#why">Why Me</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta-mobile">Let's talk</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Let's talk</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-eyebrow reveal in"><span class="dot"></span> Available for new projects</div>
+        <h1 class="reveal in">Hi my followers <span class="accent">I hope you good</span>.</h1>
+        <p class="hero-sub reveal in">I'm Arunkumar, a digital marketer helping businesses improve their online visibility, reach the right audience, and grow through practical, no-fluff marketing strategy.</p>
+        <div class="hero-actions reveal in">
+          <a href="#contact" class="btn btn-primary">Start a project</a>
+          <a href="#services" class="btn btn-ghost">See what I do</a>
+        </div>
+        <div class="hero-strip reveal in">
+          <span>Meta Ads</span>
+          <span>Google Ads</span>
+          <span>SEO</span>
+          <span>Website Development</span>
+          <span>Social Media Planning</span>
+        </div>
+      </div>
+      <div class="hero-visual reveal in">
+        <div class="hero-ring">
+          <div class="hero-ring-inner">
+            <div class="hero-photo">
+             <div class="about-photo reveal">
+      <img src="imgport2.jpeg" alt="Portrait of Theodore, digital marketing freelancer" loading="lazy">
+    </div>
+            </div>
+          </div>
+        </div>
+        <div class="orbit-badge badge-1"><i></i> SEO</div>
+        <div class="orbit-badge badge-2"><i></i> Meta Ads</div>
+        <div class="orbit-badge badge-3"><i></i> Growth</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-card reveal">
+        <blockquote>Your business. My strategy. Real digital growth.</blockquote>
+      </div>
+      <div class="about-copy reveal">
+        <span class="kicker">About me</span>
+        <p>I am a digital marketer focused on helping businesses improve their online visibility, reach the right audience, and support long-term growth through practical digital marketing strategies.</p>
+        <div class="about-points">
+          <div class="about-point"><i>1</i> Strategy built around your business, not a template</div>
+          <div class="about-point"><i>2</i> Hands-on across SEO, ads and web</div>
+          <div class="about-point"><i>3</i> Clear reporting, no jargon</div>
+          <div class="about-point"><i>4</i> Focused on long-term growth</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">What I offer</span>
+        <h2>My services</h2>
+        <p>A practical set of services that work together to grow your online presence.</p>
+      </div>
+      <div class="services-grid reveal" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- SKILLS & TOOLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Capabilities</span>
+        <h2>Skills I bring to the table</h2>
+        <p>The core skill set behind every strategy I put together.</p>
+      </div>
+      <div class="chip-row reveal" id="skillsRow"></div>
+
+      <div class="tools-marquee reveal">
+        <div class="marquee-track" id="toolsTrack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Selected work</span>
+        <h2>Projects &amp; case studies</h2>
+        <p>A look at the work in progress — this space grows with every client I work with.</p>
+      </div>
+      <div class="tab-toggle reveal">
+        <button class="active" data-tab="projects">Projects</button>
+        <button data-tab="cases">Case Studies</button>
+      </div>
+      <div class="tab-panel work-grid active" id="panel-projects"></div>
+      <div class="tab-panel work-grid" id="panel-cases"></div>
+    </div>
+  </section>
+
+  <!-- WHY ME -->
+  <section id="why">
+    <div class="wrap">
+      <div class="why-wrap reveal">
+        <div class="why-quote">"Smart marketing starts with understanding the business — not just running ads."</div>
+        <div class="why-copy">
+          <p>I focus on understanding your business, audience, and goals before choosing the right strategy. With skills in SEO, Google Ads, Meta Ads, and website development, I create practical digital marketing solutions designed to build visibility, attract the right audience, and support long-term growth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Client feedback</span>
+        <h2>Testimonials</h2>
+        <p>Notes from businesses I've worked with — updated as new projects wrap up.</p>
+      </div>
+      <div class="testi-grid reveal" id="testiGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact-wrap">
+      <div class="reveal">
+        <span class="kicker">Get in touch</span>
+        <h2>Let's connect</h2>
+        <p style="color:var(--paper-dim); margin-top:16px; max-width:44ch;">Tell me a little about your business and what you're trying to grow. I'll get back to you to talk through the right approach.</p>
+        <div class="contact-list" id="contactList"></div>
+      </div>
+
+      <form class="form-card reveal" id="contactForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="fname">Name</label>
+            <input id="fname" name="name" type="text" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="fbiz">Business name</label>
+            <input id="fbiz" name="business" type="text" placeholder="Your business">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="femail">Email</label>
+            <input id="femail" name="email" type="email" placeholder="you@email.com" required>
+          </div>
+          <div class="field">
+            <label for="fservice">Service</label>
+            <select id="fservice" name="service">
+              <option>Meta Ads</option>
+              <option>Google Ads</option>
+              <option>SEO</option>
+              <option>Website Development</option>
+              <option>Social Media Planning</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fmsg">Message</label>
+          <textarea id="fmsg" name="message" placeholder="What are you trying to grow?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">Send message</button>
+        <p class="form-note">This opens your email app with the details filled in, ready to send to Arunkumar.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-mark">AK</span>
+          Arunkumar
+        </a>
+        <p>Digital marketer helping businesses grow online through SEO, ads, social and web.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col" id="footerConnect">
+          <h4>Connect</h4>
+          <ul></ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Arunkumar. All rights reserved.</span>
+      <span>Designed &amp; built with intent.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+
+  /* ---------------- DATA ---------------- */
+  const services = [
+    { title:"Meta Ads", desc:"Plan and manage social media advertising campaigns across Facebook and Instagram." },
+    { title:"Google Ads", desc:"Create strategies to reach relevant audiences through Google advertising." },
+    { title:"SEO", desc:"Improve website visibility and search rankings so the right people find you." },
+    { title:"Website Development", desc:"Build websites for businesses using WordPress, built to represent your brand." },
+    { title:"Social Media Planning", desc:"Develop practical social media plans that keep a business visible and consistent." }
+  ];
+
+  const skills = [
+    "Search Engine Optimization (SEO)", "Google Ads", "Meta Ads", "WordPress",
+    "Google Analytics", "Google Search Console", "Keyword Research",
+    "Competitor Analysis", "Canva", "Content Marketing"
+  ];
+
+  const tools = [
+    "Google Ads", "Meta Ads Manager", "Google Analytics 4", "Google Search Console",
+    "SEMrush / Ahrefs", "WordPress", "Canva", "Google Keyword Planner"
+  ];
+
+  const projects = [
+    { tag:"Project 01", body:"Project details to be added." },
+    { tag:"Project 02", body:"Project details to be added." },
+    { tag:"Project 03", body:"Project details to be added." }
+  ];
+
+  const cases = [
+    { tag:"Case Study 01", body:"Case study details to be added." },
+    { tag:"Case Study 02", body:"Case study details to be added." },
+    { tag:"Case Study 03", body:"Case study details to be added." }
+  ];
+
+  const testimonials = [
+    { body:"Client testimonial to be added.", name:"Client name", role:"Business owner" },
+    { body:"Client testimonial to be added.", name:"Client name", role:"Business owner" },
+    { body:"Client testimonial to be added.", name:"Client name", role:"Business owner" }
+  ];
+
+  const contactChannels = [
+    { icon:"✉", label:"Email", value:"arunone2304@gmail.com", href:"mailto:arunone2304@gmail.com" },
+    { icon:"💬", label:"WhatsApp", value:"9047153504", href:"https://wa.me/919047153504" },
+    { icon:"📸", label:"Instagram", value:"@theomeu_", href:"https://www.instagram.com/theomeu_/" },
+    { icon:"in", label:"LinkedIn", value:"arun-kumar-2304theo", href:"https://www.linkedin.com/in/arun-kumar-2304theo" }
+  ];
+
+  const footerSocials = [
+    { label:"Instagram", href:"https://www.instagram.com/theomeu_/" },
+    { label:"LinkedIn", href:"https://www.linkedin.com/in/arun-kumar-2304theo" },
+    { label:"WhatsApp Channel", href:"https://www.whatsapp.com/channel/0029VbDb2Ho59PwYCr1y9H35" },
+    { label:"YouTube", href:"https://www.youtube.com/@VoiceofTheo230" },
+    { label:"Facebook", href:"https://www.facebook.com/profile.php?id=61591959397403&utm_source=ig&utm_medium=social&utm_content=link_in_bio" }
+  ];
+
+  /* ---------------- RENDER ---------------- */
+  const servicesGrid = document.getElementById('servicesGrid');
+  services.forEach((s,i)=>{
+    const el = document.createElement('div');
+    el.className = 'service-card';
+    el.innerHTML = `<div class="glow"></div><div class="service-num">0${i+1}</div><h3>${s.title}</h3><p>${s.desc}</p>`;
+    servicesGrid.appendChild(el);
+  });
+
+  const skillsRow = document.getElementById('skillsRow');
+  skills.forEach(s=>{
+    const el = document.createElement('span');
+    el.className = 'chip';
+    el.textContent = s;
+    skillsRow.appendChild(el);
+  });
+
+  const toolsTrack = document.getElementById('toolsTrack');
+  [...tools, ...tools].forEach(t=>{
+    const el = document.createElement('span');
+    el.innerHTML = `<i></i>${t}`;
+    toolsTrack.appendChild(el);
+  });
+
+  function renderWork(containerId, items){
+    const el = document.getElementById(containerId);
+    items.forEach(it=>{
+      const card = document.createElement('div');
+      card.className = 'work-card';
+      card.innerHTML = `<div><div class="work-tag">${it.tag}</div><h3>Coming soon</h3></div><p>${it.body}</p>`;
+      el.appendChild(card);
+    });
+  }
+  renderWork('panel-projects', projects);
+  renderWork('panel-cases', cases);
+
+  const testiGrid = document.getElementById('testiGrid');
+  testimonials.forEach(t=>{
+    const el = document.createElement('div');
+    el.className = 'testi-card';
+    el.innerHTML = `<div class="testi-stars">★★★★★</div><p class="msg">${t.body}</p>
+      <div class="testi-person"><div class="testi-avatar"></div><div><strong>${t.name}</strong><span>${t.role}</span></div></div>`;
+    testiGrid.appendChild(el);
+  });
+
+  const contactList = document.getElementById('contactList');
+  contactChannels.forEach(c=>{
+    const el = document.createElement('a');
+    el.className = 'contact-item';
+    el.href = c.href;
+    el.target = '_blank';
+    el.rel = 'noopener';
+    el.innerHTML = `<div class="contact-icon">${c.icon}</div><div><strong>${c.label}</strong><span>${c.value}</span></div>`;
+    contactList.appendChild(el);
+  });
+
+  const footerConnect = document.querySelector('#footerConnect ul');
+  footerSocials.forEach(s=>{
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="${s.href}" target="_blank" rel="noopener">${s.label}</a>`;
+    footerConnect.appendChild(li);
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------------- NAV BEHAVIOUR ---------------- */
+  const header = document.getElementById('site-header');
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', ()=>{
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 12);
+    toTop.classList.toggle('show', y > 480);
+  });
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', ()=>{
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click', ()=> navLinks.classList.remove('open'));
+  });
+
+  toTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+  /* ---------------- TABS ---------------- */
+  document.querySelectorAll('.tab-toggle button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-toggle button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* ---------------- SCROLL REVEAL ---------------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.14 });
+    revealEls.forEach(el=> io.observe(el));
+  } else {
+    revealEls.forEach(el=> el.classList.add('in'));
+  }
+
+  /* ---------------- CONTACT FORM -> MAILTO ---------------- */
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const data = new FormData(this);
+    const subject = encodeURIComponent('New enquiry from ' + (data.get('name') || 'website'));
+    const body = encodeURIComponent(
+      `Name: ${data.get('name')}\nBusiness: ${data.get('business')}\nEmail: ${data.get('email')}\nService: ${data.get('service')}\n\nMessage:\n${data.get('message')}`
+    );
+    window.location.href = `mailto:arunone2304@gmail.com?subject=${subject}&body=${body}`;
+  });
+
+})();
+</script>
+</body>
+</html>
